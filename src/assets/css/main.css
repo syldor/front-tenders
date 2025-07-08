@@ -1,0 +1,157 @@
+body {
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: sans-serif;
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-2 {
+  flex: 2;
+}
+
+.flex-2 {
+  flex: 3;
+}
+
+a {
+  cursor: pointer;
+}
+
+.normal-text {
+  text-decoration: none;
+  color: inherit !important;
+}
+
+.v-table thead {
+  background-color: #eff3f9;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-background-clip: text;
+}
+
+li {
+  list-style-position: inside;
+}
+
+.app-footer {
+  font-size: 14px;
+}
+
+.v-btn--active > .v-btn__overlay {
+  opacity: 0 !important;
+}
+
+.width-100 {
+  width: 100%;
+}
+
+.v-textarea--auto-grow .v-input__control {
+  flex: 1;
+}
+
+.link {
+  color: -webkit-link;
+  text-decoration: underline;
+}
+
+.cursor {
+  cursor: pointer;
+}
+
+.emphasize {
+  font-weight: 700;
+  text-decoration: underline;
+  background-color: #3467d4 !important;
+  color: white;
+}
+
+.mini-map {
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-width: 0;
+  }
+
+  td,
+  th {
+    border: 1px solid #dce3ee;
+    text-align: center;
+  }
+
+  td:first-child,
+  th:first-child {
+    border-left: none !important;
+  }
+
+  td:last-child,
+  th:last-child {
+    border-right: none !important;
+  }
+
+  th {
+    border-top: none;
+  }
+}
+
+.v-file-upload-title {
+  margin-right: 10px !important;
+}
+
+.quota-table {
+  justify-content: space-between;
+}
+
+.quota-table td:not(:first-child) {
+  text-align: right;
+}
+
+
+.quota-table {
+  th {
+    text-align: left;
+  }
+
+  table {
+    border-collapse: collapse;
+    border: solid #dce3ee 1px;
+    border-radius: 6px;
+  }
+
+  td {
+    padding: 5px 20px;
+    border-top: solid #dce3ee 1px;
+    border-bottom: solid #dce3ee 1px;
+  }
+
+  th {
+    border-top: solid #dce3ee 1px;
+    border-bottom: solid #dce3ee 1px;
+    background-color: #eff3f9;
+    padding: 5px 20px;
+  }
+}
