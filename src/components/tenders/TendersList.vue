@@ -11,22 +11,16 @@
         <v-text-field v-if="showSearch" v-model="search" label="Search" single-line hide-details></v-text-field>
         <v-data-table :search="search" :loading="tableLoading" :headers="[...headers, { value: 'actions' }]"
           :items="tableItems" class="elevation-1" :hide-default-footer="!showSearch" hover>
-          <template v-slot:item="{ item }">
-            <tr class="text-no-wrap cursor"
-              @click="router.push({ name: 'tender', params: { pid: item.id } })">
-              <td v-for="header in headers" :key="header.value">
-                <span v-if="header.value === 'created_at'">{{
-                  formatDate(item[header.value])
+          <template v-for="header in nonSlotHeaders" v-slot:[`item.${header.value}`]="{ item }">
+            <span>{{ item[header.value] }}</span>
+          </template>
+          <template v-slot:[`item.title`]="{ item }">
+            <a :href="item.link" >{{ item["title"] }}</a>
+          </template>
+          <template v-slot:[`item.deadline`]="{ item }">
+            <span >{{
+                  formatDate(item["deadline"])
                   }}</span>
-                <span v-else-if="header.value === 'char_number'">{{
-                  formatThousands(item[header.value])
-                  }}</span>
-                <span v-else>{{ item[header.value] }}</span>
-              </td>
-              <td>
-                <GoToProject :id="item.id" />
-              </td>
-            </tr>
           </template>
           <template v-slot:item.actions="{ item }">
 
@@ -77,25 +71,25 @@ const showWelcome = ref(false);
 const showSearch = computed(() => tableItems.value.length > 5);
 
 const headers = computed(() => [
-  { value: "name", align: "left", title: "Project name", sortable: true },
-  // { value: "project_type", align: "left", title: "Project type" },
-  { value: "source_language_id", align: "left", title: "Source language", sortable: true },
-  { value: "target_language_id", align: "left", title: "Target language", sortable: true },
-  { value: "access_level", align: "left", title: "Sharing status", sortable: true },
-  { value: "created_at", align: "left", title: "Creation date", sortable: true },
-  { value: "remaining_char_number", align: "left", title: "Untranslated characters", sortable: true },
+  { value: "title", align: "left", title: "Title", sortable: true, slot: true },
+  { value: "category", align: "left", title: "Category", sortable: true },
+  { value: "client", align: "left", title: "Client", sortable: true },
+  { value: "deadline", align: "left", title: "Deadline", sortable: true, slot: true },
+  { value: "organization_code", align: "left", title: "Source", sortable: true },
 ]);
+
+
+const nonSlotHeaders = computed(() => headers.value.filter(x => !(x.slot === true)))
 
 const refreshProjects = async () => {
   tableLoading.value = true;
-  // const payload = (
+  const payload = (
 
-  //   await MainService.getProjectsWithCount(userId.value).catch(err => {
-  //     return { data: [] }
-  //   })
-  // ).data;
+    await MainService.index().catch(err => {
+      return { data: [] }
+    })
+  ).data;
 
-  const payload = [];
 
   tableItems.value = payload;
 
@@ -106,7 +100,6 @@ const refreshProjects = async () => {
 
 onMounted(async () => {
   refreshProjects();
-  languageList.value = (await StaticDataService.index("language")).data;
 });
 
 

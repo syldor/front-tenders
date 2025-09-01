@@ -3,13 +3,13 @@ import type { BaseString } from "@/types";
 
 export default {
   index() {
-    return Api().get(`projects`);
+    return Api().get(`static-data/tender`);
   },
-  getProject(pid: string) {
-    return Api().get(`projects/${pid}`);
+  getTender(pid: string) {
+    return Api().get(`tenders/${pid}`);
   },
-  getProjectsWithCount(uid: number) {
-    return Api().get(`projects-count/${uid}`);
+  getTendersWithCount(uid: number) {
+    return Api().get(`tenders-count/${uid}`);
   },
   getUser(id: number) {
     return Api().get(`user/${id}`);
@@ -17,25 +17,25 @@ export default {
   indexUsagePlans() {
     return Api().get(`usage-plan/`);
   },
-  newProject(payload: any) {
-    return Api().post(`project/`, payload);
+  newTender(payload: any) {
+    return Api().post(`tender/`, payload);
   },
   // translate_all(pid: string, language: string) {
-  //   return Api().get(`translate-project/${language}/${pid}`);
+  //   return Api().get(`translate-tender/${language}/${pid}`);
   // },
   download_translated_file(pid: string) {
     return Api().get(`download-translated-file/${pid}`, {
       responseType: "blob",
     });
   },
-  translate(project_id: string, base_string_id: number) {
-    return Api().get(`translate/${project_id}/${base_string_id}`);
+  translate(tender_id: string, base_string_id: number) {
+    return Api().get(`translate/${tender_id}/${base_string_id}`);
   },
-  translateAll(project_id: string) {
-    return Api().get(`translate/${project_id}`);
+  translateAll(tender_id: string) {
+    return Api().get(`translate/${tender_id}`);
   },
-  editWithModel(project_id: string, base_string_id: number) {
-    return Api().get(`model/${project_id}/${base_string_id}`);
+  editWithModel(tender_id: string, base_string_id: number) {
+    return Api().get(`model/${tender_id}/${base_string_id}`);
   },
   updateAllBaseString(pid: string, payload: BaseString[]) {
     return Api().post(`base_string/${pid}`, payload);
